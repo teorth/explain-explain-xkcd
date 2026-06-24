@@ -18,7 +18,7 @@ sub dump_to_file {
 
 	# open a file (the > indicates overwrite)
 	my $FILE;
-	open($FILE, "> $filename") or die "Can't open $titlefilename";
+	open($FILE, "> $filename") or die "Can't open $filename";
 
 	# dump JSON
 	print {$FILE } $json_text;
