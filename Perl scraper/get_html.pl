@@ -13,12 +13,12 @@ sub dump_to_file {
 	my $hash = shift;
 	
 	# convert to JSON
-	my $json = JSON->new->allow_nonref;
+	my $json = JSON::PP->new->allow_nonref;
 	my $json_text = $json->encode($hash);
 
 	# open a file (the > indicates overwrite)
 	my $FILE;
-	open($FILE, "> $filename") or die "Can't open $titlefilename";
+	open($FILE, "> $filename") or die "Can't open $filename: $!";
 
 	# dump JSON
 	print {$FILE } $json_text;
@@ -108,7 +108,7 @@ scrape_explainxkcd_page( \%title_db, 'List of all comics' );
 #print("Output of title_db:\n");
 #print Dumper \%title_db;
 
-dump_to_file(".\\titles.txt", \%title_db);
+dump_to_file("titles.txt", \%title_db);
 
 my $size = keys %title_db;
 print "$size comics found and recorded.\n";
